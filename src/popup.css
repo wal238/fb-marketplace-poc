@@ -1,0 +1,207 @@
+/* FB Marketplace POC - Popup Styles */
+
+.app {
+  background: #f0f2f5;
+  min-height: 500px;
+}
+
+.view {
+  padding: 0;
+}
+
+.header {
+  background: #1877f2;
+  color: white;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header h1 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.page-type {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.back-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  margin-right: 10px;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.actions {
+  padding: 20px;
+}
+
+.actions h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #050505;
+}
+
+.actions p {
+  font-size: 14px;
+  color: #65676b;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 10px;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #1877f2;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #166fe5;
+}
+
+.btn-success {
+  background: #42b72a;
+  color: white;
+}
+
+.btn-success:hover:not(:disabled) {
+  background: #36a420;
+}
+
+.btn-secondary {
+  background: #e4e6eb;
+  color: #050505;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #d8dadf;
+}
+
+/* Data Preview */
+.data-preview {
+  background: white;
+  border: 1px solid #dddfe2;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.data-preview h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #050505;
+}
+
+.data-item {
+  font-size: 13px;
+  color: #65676b;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.data-item strong {
+  color: #050505;
+  display: inline-block;
+  min-width: 80px;
+}
+
+/* Warning and Error */
+.warning {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 20px;
+  color: #856404;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.error-box {
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+  color: #721c24;
+  font-size: 13px;
+}
+
+.error-box strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Cross-post Form */
+.crosspost-form {
+  padding: 20px;
+}
+
+.crosspost-form p {
+  font-size: 14px;
+  color: #65676b;
+  margin-bottom: 12px;
+}
+
+/* Loading State */
+.loading {
+  text-align: center;
+  padding: 40px 20px;
+  color: #65676b;
+}
+
+.loading::after {
+  content: '...';
+  animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0%, 20% {
+    content: '.';
+  }
+  40% {
+    content: '..';
+  }
+  60%, 100% {
+    content: '...';
+  }
+}
