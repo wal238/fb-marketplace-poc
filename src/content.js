@@ -11,6 +11,19 @@
 import { isFacebookMarketplacePage, isListingPage, isCreateListingPage } from './utils/fbSelectors.js';
 import { extractAllData } from './utils/fbExtractor.js';
 import { fillMarketplaceForm, submitForm, validateForm } from './utils/fbFormFiller.js';
+import {
+  isYourListingsPage,
+  isEditListingPage,
+  initializeButtonInjection,
+  handleExtractFromEditPage,
+  handleRepostFromListing,
+  handleAutoFillOnCreate
+} from './utils/fbButtonInjector.js';
+import {
+  isCreateHomePage,
+  isCreateItemPage,
+  handleCreatePageAutomation
+} from './utils/fbCreateAutomation.js';
 
 // State
 let currentPageType = null;
@@ -31,6 +44,34 @@ function init() {
   // Monitor URL changes (Facebook is SPA)
   observeUrlChanges();
 
+  // Initialize button injection on "Your Listings" page
+  if (isYourListingsPage()) {
+    console.log('[Content Script] On "Your Listings" page, initializing button injection');
+    initializeButtonInjection();
+  }
+
+  // Handle extraction from edit page (repost flow step 1)
+  if (isEditListingPage()) {
+    console.log('[Content Script] On edit page, handling extraction');
+    handleExtractFromEditPage();
+  }
+
+  // Handle repost flow from listing page
+  if (isListingPage()) {
+    handleRepostFromListing();
+  }
+
+  // Handle auto-fill on create page (repost flow step 2)
+  if (isCreateListingPage()) {
+    handleAutoFillOnCreate();
+  }
+
+  // Handle new listing creation from popup form
+  if (isCreateHomePage() || isCreateItemPage()) {
+    console.log('[Content Script] On create page, checking for automation...');
+    handleCreatePageAutomation();
+  }
+
   // Notify background that we're ready
   chrome.runtime.sendMessage({
     type: 'CONTENT_SCRIPT_READY',
@@ -47,8 +88,12 @@ function init() {
 function detectPageType() {
   if (isCreateListingPage()) {
     currentPageType = 'create_listing';
+  } else if (isEditListingPage()) {
+    currentPageType = 'edit_listing';
   } else if (isListingPage()) {
     currentPageType = 'listing_view';
+  } else if (isYourListingsPage()) {
+    currentPageType = 'your_listings';
   } else if (isFacebookMarketplacePage()) {
     currentPageType = 'marketplace_browse';
   } else {

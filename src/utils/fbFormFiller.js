@@ -169,7 +169,7 @@ async function selectCategory(category) {
 }
 
 /**
- * Select condition from dropdown
+ * Select condition from dropdown (UPDATED for real Facebook structure)
  */
 async function selectCondition(condition) {
   if (!condition) return;
@@ -180,17 +180,21 @@ async function selectCondition(condition) {
     const conditionDropdown = await waitForElement(FB_SELECTORS.FORM.CONDITION_DROPDOWN, 5000);
 
     await simulateClick(conditionDropdown);
-    await randomDelay(300, 600);
+    await randomDelay(500, 800);
 
-    // Find the matching condition option
-    const options = document.querySelectorAll('[role="option"]');
-    for (const option of options) {
-      if (option.textContent.toLowerCase().includes(condition.toLowerCase())) {
-        await simulateClick(option);
-        console.log('[Form Filler] Condition selected');
+    // Find span elements with dir="auto" (real FB structure)
+    const spans = document.querySelectorAll('span[dir="auto"]');
+
+    for (const span of spans) {
+      // Exact match for Facebook's condition text
+      if (span.innerText === condition) {
+        await simulateClick(span);
+        console.log('[Form Filler] Condition selected:', condition);
         return;
       }
     }
+
+    console.warn('[Form Filler] Condition not found:', condition);
 
   } catch (error) {
     console.error('[Form Filler] Error selecting condition:', error);
@@ -307,11 +311,18 @@ export async function submitForm() {
 /**
  * Type text character by character with random delays (human-like)
  */
-async function typeText(element, text) {
+export async function typeText(element, text) {
   element.value = ''; // Clear first
+
+  // Trigger input event for clearing
+  element.dispatchEvent(new Event('input', { bubbles: true }));
+  element.dispatchEvent(new Event('change', { bubbles: true }));
 
   for (const char of text) {
     element.value += char;
+
+    // Dispatch input event after each character (React listens to this)
+    element.dispatchEvent(new Event('input', { bubbles: true }));
 
     // Random delay between characters (50-150ms)
     await randomDelay(50, 150);
@@ -321,6 +332,11 @@ async function typeText(element, text) {
       await randomDelay(200, 500);
     }
   }
+
+  // Dispatch final events (React form validation)
+  element.dispatchEvent(new Event('input', { bubbles: true }));
+  element.dispatchEvent(new Event('change', { bubbles: true }));
+  element.dispatchEvent(new Event('blur', { bubbles: true }));
 }
 
 /**
@@ -344,7 +360,7 @@ async function typeIntoContentEditable(element, text) {
 /**
  * Simulate a realistic click with mouse events
  */
-async function simulateClick(element) {
+export async function simulateClick(element) {
   // Scroll element into view
   element.scrollIntoView({ behavior: 'smooth', block: 'center' });
   await randomDelay(200, 400);
@@ -387,7 +403,7 @@ function triggerInputEvents(element) {
 /**
  * Random delay between min and max milliseconds
  */
-function randomDelay(min, max) {
+export function randomDelay(min, max) {
   const delay = Math.floor(Math.random() * (max - min + 1)) + min;
   return new Promise(resolve => setTimeout(resolve, delay));
 }
